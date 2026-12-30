@@ -5,8 +5,6 @@
 //  Created by Michael Jones on 30/12/2026.
 //
 
-// TODO: Load expenses sorted by date
-
 import SwiftUI
 import SwiftData
 
@@ -25,6 +23,8 @@ struct ExpenseRow: View {
 
 struct ExpensesListView: View {
     @Environment(\.modelContext) var modelContext
+    
+    @State private var isShowingAddEditExpenseView: Bool = false
     
     /// Loads Expenses and sorts them by date.
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
@@ -48,9 +48,7 @@ struct ExpensesListView: View {
     }
     
     var body: some View {
-        if isExpensesEmpty {
-            ContentUnavailableView("No Expenses Available", systemImage: "tray")
-        } else {
+        NavigationStack {
             List {
                 ForEach(expensesByDateSorted, id: \.date) { section in
                     Section(header: Text(section.date.formatted(date: .abbreviated, time: .omitted))) {
@@ -63,6 +61,17 @@ struct ExpensesListView: View {
                                 modelContext.delete(expense)
                             }
                         }
+                    }
+                }
+            }
+            .navigationTitle("Expense Tracker")
+            .sheet(isPresented: $isShowingAddEditExpenseView) { AddEditExpenseView() }
+            .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        isShowingAddEditExpenseView.toggle()
+                    } label: {
+                        Label("New Expense", systemImage: "plus")
                     }
                 }
             }
