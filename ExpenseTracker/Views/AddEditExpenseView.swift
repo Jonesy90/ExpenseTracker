@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct AddEditExpenseView: View {
+    @Environment(\.dismiss) var dismiss
+    
     @State private var amount: Double = Double()
     @State private var date: Date = Date()
     @State private var note: String = String()
@@ -37,6 +39,23 @@ struct AddEditExpenseView: View {
                 }
             }
             .navigationTitle("Add Expense")
+            .toolbar {
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        print("New Expense Added.")
+                    } label: {
+                        Label("Add Expense", systemImage: "plus")
+                    }
+                    // TODO: Disable Save for an empty or zero amount
+                    .disabled(amount <= 0)
+                }
+                
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") {
+                        dismiss()
+                    }
+                }
+            }
         }
     }
 }
