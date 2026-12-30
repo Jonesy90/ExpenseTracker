@@ -15,7 +15,7 @@ class Category {
     var symbol: String
     var colour: String
     var monthly_limit: Double?
-    var expenses: [Expense]
+    @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
     
     init(name: String, symbol: String, colour: String, monthly_limit: Double? = nil, expenses: [Expense]) {
         self.name = name
