@@ -6,11 +6,20 @@
 //
 
 import Foundation
+import SwiftData
 
 // TODO: Design **Expense**: amount, date, note, optional category
-struct Expense {
+@Model
+class Expense {
     var amount: Double
     var date: Date
     var note: String
     var category: Category?
+    
+    init(amount: Double, date: Date, note: String, category: Category? = nil) {
+        self.amount = amount
+        self.date = date
+        self.note = note
+        self.category = category
+    }
 }
