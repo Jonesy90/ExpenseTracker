@@ -22,4 +22,6 @@ class Expense {
         self.note = note
         self.category = category
     }
+    
+    static let example = Expense(amount: 20.0, date: Date.now, note: "Test")
 }
