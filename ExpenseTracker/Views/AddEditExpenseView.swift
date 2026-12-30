@@ -6,9 +6,11 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AddEditExpenseView: View {
     @Environment(\.dismiss) var dismiss
+    @Environment(\.modelContext) var modelContext
     
     @State private var amount: Double = Double()
     @State private var date: Date = Date()
@@ -43,6 +45,11 @@ struct AddEditExpenseView: View {
                 ToolbarItem(placement: .automatic) {
                     Button {
                         print("New Expense Added.")
+                        
+                        let newExpense = Expense(amount: amount, date: date, note: note)
+                        modelContext.insert(newExpense)
+                        
+                        dismiss()
                     } label: {
                         Label("Add Expense", systemImage: "plus")
                     }
