@@ -16,21 +16,56 @@ struct ExpenseRow: View {
     var body: some View {
         HStack {
             Label("Category Symbol", systemImage: "sterlingsign")
-            
             Spacer()
-            
             Text(String(expense.amount))
+            Text(String(expense.note))
         }
     }
 }
 
 struct ExpensesListView: View {
+    @Environment(\.modelContext) var modelContext
+    
     /// Loads Expenses and sorts them by date.
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     
+    /// Returns a sorted array of sections grouped by date.
+    var expensesByDateSorted: [(date: Date, items: [Expense])] {
+        let grouped = Dictionary(grouping: expenses) { expense in
+            Calendar.current.startOfDay(for: expense.date)
+        }
+        return grouped
+            .map { (key: $0.key, value: $0.value) }
+            .sorted { $0.key < $1.key } // ascending
+            .map { (date: $0.key, items: $0.value) }
+    }
+    
+    var isExpensesEmpty: Bool {
+        if expensesByDateSorted.isEmpty {
+            return true
+        }
+        return false
+    }
+    
     var body: some View {
-        ForEach(expenses, id: \.self) { expense in
-            ExpenseRow(expense: expense)
+        if isExpensesEmpty {
+            ContentUnavailableView("No Expenses Available", systemImage: "tray")
+        } else {
+            List {
+                ForEach(expensesByDateSorted, id: \.date) { section in
+                    Section(header: Text(section.date.formatted(date: .abbreviated, time: .omitted))) {
+                        ForEach(section.items) { expense in
+                            ExpenseRow(expense: expense)
+                        }
+                        .onDelete { indexSet in
+                            for index in indexSet {
+                                let expense = section.items[index]
+                                modelContext.delete(expense)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
