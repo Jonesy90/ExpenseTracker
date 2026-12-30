@@ -15,7 +15,7 @@ struct AddEditExpenseView: View {
     @State private var amount: Double = Double()
     @State private var date: Date = Date()
     @State private var note: String = String()
-    @State private var category: Category? = nil
+    @State private var category: Category?  = nil 
     
     var body: some View {
         // TODO: Fields for amount, date, category and note

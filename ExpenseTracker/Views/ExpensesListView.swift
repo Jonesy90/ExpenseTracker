@@ -53,7 +53,9 @@ struct ExpensesListView: View {
                 ForEach(expensesByDateSorted, id: \.date) { section in
                     Section(header: Text(section.date.formatted(date: .abbreviated, time: .omitted))) {
                         ForEach(section.items) { expense in
-                            ExpenseRow(expense: expense)
+                            NavigationLink(value: expense) {
+                                ExpenseRow(expense: expense)
+                            }
                         }
                         .onDelete { indexSet in
                             for index in indexSet {
@@ -66,6 +68,9 @@ struct ExpensesListView: View {
             }
             .navigationTitle("Expense Tracker")
             .sheet(isPresented: $isShowingAddEditExpenseView) { AddEditExpenseView() }
+            .navigationDestination(for: Expense.self, destination: { expense in
+                AddEditExpenseView()
+            })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button {
