@@ -17,49 +17,69 @@ struct AddEditExpenseView: View {
     @State private var note: String = String()
     @State private var category: Category?  = nil
     
+    var expense: Expense?
+    
+    var isEditing: Bool {
+        expense != nil
+    }
+    
     var body: some View {
         // TODO: Fields for amount, date, category and note
-        NavigationStack {
-            Form {
-                Section("Amount") {
-                    TextField("Amount", value: $amount, format: .currency(code: "GBP"))
-                        .keyboardType(.decimalPad)
-                }
-                
-                Section("Date") {
-                    DatePicker("Expense Date", selection: $date ,displayedComponents: .date)
-                }
-                
-                Section("Note") {
-                    TextEditor(text: $note)
-                        .frame(height: 200)
-                        .frame(maxWidth: .infinity)
-                }
-                
-                Section("Expense Category") {
-                    // TODO: User can select some Categories.
-                }
+        Form {
+            Section("Amount") {
+                TextField("Amount", value: $amount, format: .currency(code: "GBP"))
+                    .keyboardType(.decimalPad)
             }
-            .navigationTitle("Add Expense")
-            .toolbar {
-                ToolbarItem(placement: .automatic) {
-                    Button {
-                        guard let amount else { return } /// Safely unwraps the 'amount' because it is optional.
-                        let newExpense = Expense(amount: amount, date: date, note: note)
+            
+            Section("Date") {
+                DatePicker("Expense Date", selection: $date ,displayedComponents: .date)
+            }
+            
+            Section("Note") {
+                TextEditor(text: $note)
+                    .frame(height: 200)
+                    .frame(maxWidth: .infinity)
+            }
+            
+            Section("Expense Category") {
+                // TODO: User can select some Categories.
+            }
+        }
+        .onAppear {
+            if let expense = expense {
+                amount = expense.amount
+                date = expense.date
+                note = expense.note
+                category = expense.category
+            }
+        }
+        .toolbar {
+            ToolbarItem(placement: .automatic) {
+                Button {
+                    /// Safely unwraps the 'amount' because it is optional.
+                    guard let amount else { return }
+                    
+                    if let expense {
+                        expense.amount = amount
+                        expense.date = date
+                        expense.note = note
+                        expense.category = category
+                    } else {
+                        let newExpense = Expense(amount: amount, date: date, note: note, category: category)
                         modelContext.insert(newExpense)
-                        
-                        dismiss()
-                    } label: {
-                        Label("Add Expense", systemImage: "plus")
                     }
-                    /// Disables the 'Add Expense Button' if the amount is empty or is less than or equal to zero.
-                    .disabled((amount ?? 0) <= 0)
+                    
+                    dismiss()
+                } label: {
+                    Label(isEditing ? "Save Changes" : "Add Expense", systemImage: isEditing ? "checkmark" : "plus")
                 }
-                
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
+                /// Disables the 'Add Expense Button' if the amount is empty or is less than or equal to zero.
+                .disabled((amount ?? 0) <= 0)
+            }
+            
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") {
+                    dismiss()
                 }
             }
         }
