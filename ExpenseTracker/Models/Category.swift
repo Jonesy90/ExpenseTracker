@@ -8,20 +8,32 @@
 import Foundation
 import SwiftData
 
-// TODO: Design **Category**: name, symbol, colour, optional monthly limit, list of expenses
 @Model
 class Category {
     var name: String
     var symbol: String
     var colour: String
-    var monthly_limit: Double?
+    var monthly_limit: Decimal?
     @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
     
-    init(name: String, symbol: String, colour: String, monthly_limit: Double? = nil, expenses: [Expense]) {
+    init(name: String, symbol: String, colour: String, monthly_limit: Decimal? = nil, expenses: [Expense] = []) {
         self.name = name
         self.symbol = symbol
         self.colour = colour
         self.monthly_limit = monthly_limit
         self.expenses = expenses
+    }
+    
+    static func defaults() -> [Category] {
+        return [
+            Category(name: "Food & Drink", symbol: "fork.knife", colour: "orange"),
+            Category(name: "Transport", symbol: "car.fill", colour: "blue"),
+            Category(name: "Bills", symbol: "bolt.fill", colour: "yellow"),
+            Category(name: "Shopping", symbol: "bag.fill", colour: "pink"),
+            Category(name: "Entertainment", symbol: "film", colour: "purple"),
+            Category(name: "Health", symbol: "cross.case.fill", colour: "red"),
+            Category(name: "Home", symbol: "house.fill", colour: "brown"),
+            Category(name: "Other", symbol: "ellipsis.circle", colour: "gray")
+        ]
     }
 }
