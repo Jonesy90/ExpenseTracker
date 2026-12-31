@@ -12,7 +12,7 @@ struct AddEditExpenseView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
-    @State private var amount: Double? = nil
+    @State private var amount: Decimal? = nil
     @State private var date: Date = Date()
     @State private var note: String = String()
     @State private var category: Category?  = nil
