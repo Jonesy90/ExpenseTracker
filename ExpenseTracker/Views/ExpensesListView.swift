@@ -13,10 +13,11 @@ struct ExpenseRow: View {
     
     var body: some View {
         HStack {
-            Label("Category Symbol", systemImage: "sterlingsign")
+            Image(systemName: expense.category?.symbol ?? "questionmark.folder")
+                .foregroundStyle(expense.category?.displayColour ?? Color.secondary)
+            Text(expense.note)
             Spacer()
             Text(expense.amount, format: .currency(code: "GBP"))
-            Text(String(expense.note))
         }
     }
 }
@@ -46,7 +47,6 @@ struct ExpensesListView: View {
                         ForEach(section.items) { expense in
                             NavigationLink(value: expense) {
                                 ExpenseRow(expense: expense)
-                                
                             }
                         }
                         .onDelete { indexSet in
