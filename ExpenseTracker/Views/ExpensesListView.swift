@@ -34,8 +34,8 @@ struct ExpensesListView: View {
         Dictionary(grouping: expenses) {
             Calendar.current.startOfDay(for: $0.date)
         }
-                .sorted { $0.key > $1.key }
-                .map { (date: $0.key, items: $0.value)}
+        .sorted { $0.key > $1.key }
+        .map { (date: $0.key, items: $0.value)}
     }
     
     var body: some View {
@@ -46,6 +46,7 @@ struct ExpensesListView: View {
                         ForEach(section.items) { expense in
                             NavigationLink(value: expense) {
                                 ExpenseRow(expense: expense)
+                                
                             }
                         }
                         .onDelete { indexSet in
@@ -69,7 +70,11 @@ struct ExpensesListView: View {
                 }
             }
             .navigationTitle("Expense Tracker")
-            .sheet(isPresented: $isShowingAddEditExpenseView) { AddEditExpenseView() }
+            .sheet(isPresented: $isShowingAddEditExpenseView) {
+                NavigationStack {
+                    AddEditExpenseView()
+                }
+            }
             .navigationDestination(for: Expense.self, destination: { expense in
                 AddEditExpenseView(expense: expense)
             })
@@ -97,10 +102,10 @@ struct ExpensesListView: View {
     } catch {
         fatalError("Failed to create preview container: \(error)")
     }
-
+    
     let categories = Category.defaults()
     categories.forEach { container.mainContext.insert($0) }
-
+    
     let oneDay: TimeInterval = 60 * 60 * 24
     let sampleExpenses = [
         // Two expenses on the same day, to check they share a section.
@@ -112,7 +117,7 @@ struct ExpensesListView: View {
         Expense(amount: 9.99, date: .now.addingTimeInterval(-oneDay * 3), note: "Miscellaneous")
     ]
     sampleExpenses.forEach { container.mainContext.insert($0) }
-
+    
     // An explicit `return` is needed because the statements above aren't views.
     return ExpensesListView()
         .modelContainer(container)
