@@ -67,7 +67,7 @@ struct ExpensesListView: View {
             .navigationTitle("Expense Tracker")
             .sheet(isPresented: $isShowingAddEditExpenseView) { AddEditExpenseView() }
             .navigationDestination(for: Expense.self, destination: { expense in
-                AddEditExpenseView()
+                AddEditExpenseView(expense: expense)
             })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
