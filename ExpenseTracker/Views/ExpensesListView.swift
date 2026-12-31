@@ -26,6 +26,8 @@ struct ExpensesListView: View {
     @Environment(\.modelContext) private var modelContext
     
     @State private var isShowingAddEditExpenseView: Bool = false
+    @State private var isShowingAddCategoryView: Bool = false
+    
     
     /// Loads Expenses and sorts them by date.
     @Query(sort: \Expense.date, order: .reverse) private var expenses: [Expense]
@@ -78,12 +80,28 @@ struct ExpensesListView: View {
             .navigationDestination(for: Expense.self, destination: { expense in
                 AddEditExpenseView(expense: expense)
             })
+            .sheet(isPresented: $isShowingAddCategoryView, content: {
+                NavigationStack {
+                    CategoryListView()
+                }
+            })
+            .navigationDestination(for: Category.self, destination: { category in
+                CategoryListView()
+            })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
                     Button {
                         isShowingAddEditExpenseView.toggle()
                     } label: {
                         Label("New Expense", systemImage: "plus")
+                    }
+                }
+                
+                ToolbarItem {
+                    Button {
+                        isShowingAddCategoryView.toggle()
+                    } label: {
+                        Label("New Category", systemImage: "folder.badge.plus")
                     }
                 }
             }
