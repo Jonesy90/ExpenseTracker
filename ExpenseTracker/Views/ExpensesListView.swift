@@ -29,15 +29,13 @@ struct ExpensesListView: View {
     /// Loads Expenses and sorts them by date.
     @Query(sort: \Expense.date, order: .forward) private var expenses: [Expense]
     
-    /// Returns a sorted array of sections grouped by date.
+    /// Groups expenses by calendar day and returns the groups in date order.
     var expensesByDateSorted: [(date: Date, items: [Expense])] {
-        let grouped = Dictionary(grouping: expenses) { expense in
-            Calendar.current.startOfDay(for: expense.date)
+        Dictionary(grouping: expenses) {
+            Calendar.current.startOfDay(for: $0.date)
         }
-        return grouped
-            .map { (key: $0.key, value: $0.value) }
-            .sorted { $0.key < $1.key } // ascending
-            .map { (date: $0.key, items: $0.value) }
+                .sorted { $0.key < $1.key }
+                .map { (date: $0.key, items: $0.value)}
     }
     
     var isExpensesEmpty: Bool {
