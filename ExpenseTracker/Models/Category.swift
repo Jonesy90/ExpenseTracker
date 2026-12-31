@@ -9,6 +9,23 @@ import Foundation
 import SwiftUI
 import SwiftData
 
+enum CategoryColour: String, CaseIterable {
+    case orange, blue, yellow, pink, purple, red, brown, gray
+    
+    var colour: Color {
+        switch self {
+        case .orange: return .orange
+        case .blue: return .blue
+        case .yellow: return .yellow
+        case .pink: return .pink
+        case .purple: return .purple
+        case .red: return .red
+        case .brown: return .brown
+        case .gray: return .gray
+        }
+    }
+}
+
 @Model
 class Category {
     var name: String
@@ -18,17 +35,7 @@ class Category {
     @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
     
     var displayColour: Color {
-        switch colour {
-        case "orange": return .orange
-        case "blue": return .blue
-        case "yellow": return .yellow
-        case "pink": return .pink
-        case "purple": return .purple
-        case "red": return .red
-        case "brown": return .brown
-        case "gray": return .gray
-        default: return Color.black
-        }
+        CategoryColour(rawValue: colour)?.colour ?? .gray
     }
     
     init(name: String, symbol: String, colour: String, monthly_limit: Decimal? = nil, expenses: [Expense] = []) {
@@ -41,14 +48,14 @@ class Category {
     
     static func defaults() -> [Category] {
         return [
-            Category(name: "Food & Drink", symbol: "fork.knife", colour: "orange"),
-            Category(name: "Transport", symbol: "car.fill", colour: "blue"),
-            Category(name: "Bills", symbol: "bolt.fill", colour: "yellow"),
-            Category(name: "Shopping", symbol: "bag.fill", colour: "pink"),
-            Category(name: "Entertainment", symbol: "film", colour: "purple"),
-            Category(name: "Health", symbol: "cross.case.fill", colour: "red"),
-            Category(name: "Home", symbol: "house.fill", colour: "brown"),
-            Category(name: "Other", symbol: "ellipsis.circle", colour: "gray")
+            Category(name: "Food & Drink", symbol: "fork.knife", colour: CategoryColour.orange.rawValue),
+            Category(name: "Transport", symbol: "car.fill", colour: CategoryColour.blue.rawValue),
+            Category(name: "Bills", symbol: "bolt.fill", colour: CategoryColour.yellow.rawValue),
+            Category(name: "Shopping", symbol: "bag.fill", colour: CategoryColour.pink.rawValue),
+            Category(name: "Entertainment", symbol: "film", colour: CategoryColour.purple.rawValue),
+            Category(name: "Health", symbol: "cross.case.fill", colour: CategoryColour.red.rawValue),
+            Category(name: "Home", symbol: "house.fill", colour: CategoryColour.brown.rawValue),
+            Category(name: "Other", symbol: "ellipsis.circle", colour: CategoryColour.gray.rawValue)
         ]
     }
     
