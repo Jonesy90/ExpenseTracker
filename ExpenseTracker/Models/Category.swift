@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftUI
 import SwiftData
 
 @Model
@@ -15,6 +16,20 @@ class Category {
     var colour: String
     var monthly_limit: Decimal?
     @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
+    
+    var displayColour: Color {
+        switch colour {
+        case "orange": return .orange
+        case "blue": return .blue
+        case "yellow": return .yellow
+        case "pink": return .pink
+        case "purple": return .purple
+        case "red": return .red
+        case "brown": return .brown
+        case "gray": return .gray
+        default: return Color.black
+        }
+    }
     
     init(name: String, symbol: String, colour: String, monthly_limit: Decimal? = nil, expenses: [Expense] = []) {
         self.name = name
@@ -38,12 +53,12 @@ class Category {
     }
     
     static func insertDefaults(into modelContext: ModelContext) throws {
-        /// Fetches all Categories
+        // Fetches all Categories
         let descriptor = FetchDescriptor<Category>()
-        /// Counts how many Categories are currently available.
+        // Counts how many Categories are currently available.
         let count = try modelContext.fetchCount(descriptor)
         
-        /// If no Categories are available, it will insert the default Categories to the modelContext.
+        // If no Categories are available, it will insert the default Categories to the modelContext.
         if count == 0 {
             for category in Category.defaults() {
                 modelContext.insert(category)
