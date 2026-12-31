@@ -31,7 +31,7 @@ class Category {
     var name: String
     var symbol: String
     var colour: String
-    var monthly_limit: Decimal?
+    var monthlyLimit: Decimal?
     @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
     
     var displayColour: Color {
@@ -42,8 +42,15 @@ class Category {
         self.name = name
         self.symbol = symbol
         self.colour = colour
-        self.monthly_limit = monthly_limit
+        self.monthlyLimit = monthly_limit
         self.expenses = expenses
+    }
+    
+    static func symbols() -> [String] {
+        return [
+            "airplane",
+            "bus",
+        ]
     }
     
     static func defaults() -> [Category] {
