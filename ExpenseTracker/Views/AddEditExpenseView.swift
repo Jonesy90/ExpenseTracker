@@ -26,7 +26,6 @@ struct AddEditExpenseView: View {
     }
     
     var body: some View {
-        // TODO: Fields for amount, date, category and note
         Form {
             Section("Amount") {
                 TextField("Amount", value: $amount, format: .currency(code: "GBP"))
@@ -45,8 +44,11 @@ struct AddEditExpenseView: View {
             
             Section("Expense Category") {
                 Picker("Category", selection: $category) {
-                    ForEach(categories, id: \.self) { category in
-                        Label(category.name, systemImage: category.symbol)
+                    Label("None", systemImage: "questionmark.folder")
+                        .tag(nil as Category?)
+                    ForEach(categories) { item in
+                        Label(item.name, systemImage: item.symbol)
+                            .tag(item as Category?)
                     }
                 }
             }
@@ -94,8 +96,26 @@ struct AddEditExpenseView: View {
     }
 }
 
-#Preview {
+#Preview("Without Defaults") {
     NavigationStack {
         AddEditExpenseView()
     }
+}
+
+#Preview("With Defaults") {
+    let container: ModelContainer
+    do {
+        container = try ModelContainer(
+            for: Category.self, Expense.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+    } catch {
+        fatalError("Failed to create preview container: \(error)")
+    }
+    
+    let categories = Category.defaults()
+    categories.forEach { container.mainContext.insert($0) }
+    
+    return AddEditExpenseView()
+        .modelContainer(container)
 }
