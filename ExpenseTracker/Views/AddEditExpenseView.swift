@@ -53,6 +53,8 @@ struct AddEditExpenseView: View {
                 category = expense.category
             }
         }
+        .navigationTitle(isEditing ? "Edit Expense" : "New Expense")
+        .navigationBarBackButtonHidden(isEditing)
         .toolbar {
             ToolbarItem(placement: .automatic) {
                 Button {
@@ -87,5 +89,7 @@ struct AddEditExpenseView: View {
 }
 
 #Preview {
-    AddEditExpenseView()
+    NavigationStack {
+        AddEditExpenseView()
+    }
 }
