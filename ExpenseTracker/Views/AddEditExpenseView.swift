@@ -12,6 +12,8 @@ struct AddEditExpenseView: View {
     @Environment(\.dismiss) var dismiss
     @Environment(\.modelContext) var modelContext
     
+    @Query(sort: \Category.name, order: .forward) private var categories: [Category]
+    
     @State private var amount: Decimal? = nil
     @State private var date: Date = Date()
     @State private var note: String = String()
@@ -42,7 +44,11 @@ struct AddEditExpenseView: View {
             }
             
             Section("Expense Category") {
-                // TODO: User can select some Categories.
+                Picker("Category", selection: $category) {
+                    ForEach(categories, id: \.self) { category in
+                        Label(category.name, systemImage: category.symbol)
+                    }
+                }
             }
         }
         .onAppear {
