@@ -36,4 +36,18 @@ class Category {
             Category(name: "Other", symbol: "ellipsis.circle", colour: "gray")
         ]
     }
+    
+    static func insertDefaults(into modelContext: ModelContext) throws {
+        /// Fetches all Categories
+        let descriptor = FetchDescriptor<Category>()
+        /// Counts how many Categories are currently available.
+        let count = try modelContext.fetchCount(descriptor)
+        
+        /// If no Categories are available, it will insert the default Categories to the modelContext.
+        if count == 0 {
+            for category in Category.defaults() {
+                modelContext.insert(category)
+            }
+        }
+    }
 }
