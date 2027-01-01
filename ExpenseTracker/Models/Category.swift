@@ -34,6 +34,8 @@ class Category {
     var monthlyLimit: Decimal?
     @Relationship(deleteRule: .nullify, inverse: \Expense.category) var expenses: [Expense]
     
+    static let uncategorisedCategory = Category(name: "uncategorised", symbol: "questionmark.folder", colour: CategoryColour.gray.rawValue)
+    
     var displayColour: Color {
         CategoryColour(rawValue: colour)?.colour ?? .gray
     }

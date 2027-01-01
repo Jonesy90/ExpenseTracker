@@ -13,7 +13,7 @@ struct ExpenseRow: View {
     
     var body: some View {
         HStack {
-            Image(systemName: expense.category?.symbol ?? "questionmark.folder")
+            Image(systemName: expense.category?.symbol ?? Category.uncategorisedCategory.symbol)
                 .foregroundStyle(expense.category?.displayColour ?? Color.secondary)
             Text(expense.note)
             Spacer()

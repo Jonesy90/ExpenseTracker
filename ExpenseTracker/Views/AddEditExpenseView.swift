@@ -44,7 +44,7 @@ struct AddEditExpenseView: View {
             
             Section("Expense Category") {
                 Picker("Category", selection: $category) {
-                    Label("None", systemImage: "questionmark.folder")
+                    Label(Category.uncategorisedCategory.name.capitalized, systemImage: Category.uncategorisedCategory.symbol)
                         .tag(nil as Category?)
                     ForEach(categories) { item in
                         Label(item.name, systemImage: item.symbol)
