@@ -10,6 +10,7 @@ import SwiftData
 
 struct CategoryListView: View {
     @Environment(\.modelContext) var modelContext
+    @Environment(\.dismiss) var dismiss
     @Query(sort: \Category.name, order: .forward) private var categories: [Category]
     
     @State private var isShowingAddEditCategoryView: Bool = false
@@ -50,6 +51,10 @@ struct CategoryListView: View {
                 } label: {
                     Label("New Category", systemImage: "plus")
                 }
+            }
+            
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
             }
         }
     }

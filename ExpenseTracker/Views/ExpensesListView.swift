@@ -86,7 +86,9 @@ struct ExpensesListView: View {
                 }
             })
             .navigationDestination(for: Category.self, destination: { category in
-                CategoryListView()
+                NavigationStack {
+                    CategoryListView()
+                }
             })
             .toolbar {
                 ToolbarItem(placement: .automatic) {
