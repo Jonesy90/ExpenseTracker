@@ -14,6 +14,7 @@ struct ExpenseTrackerApp: App {
         WindowGroup {
             ContentView()
                 .modelContainer(for: [Category.self, Expense.self])
+                .preferredColorScheme(.light)
         }
     }
 }
