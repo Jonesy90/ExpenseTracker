@@ -28,18 +28,25 @@ struct CategoryListView: View {
     @Query(sort: \Category.name, order: .forward) private var categories: [Category]
     
     @State private var isShowingAddEditCategoryView: Bool = false
+    @State private var isDeleteCategoryWarningShowing: Bool = false
+    
+    @State private var categoryToBeDeleted: Category?
+    @State private var effectedExpenses = 0
     
     var body: some View {
         List {
             ForEach(categories) { category in
                 CategoryRowView(category: category)
             }
-            .onDelete { indexSet in
-                for index in indexSet {
-                    let category = categories[index]
-                    modelContext.delete(category)
+            .onDelete { indexSets in
+                for indexSet in indexSets {
+                    categoryToBeDeleted = categories[indexSet]
+                    effectedExpenses = categoryToBeDeleted?.expenses.count ?? 0
                 }
+                
+                isDeleteCategoryWarningShowing.toggle()
             }
+            
         }
         .overlay {
             if categories.isEmpty {
@@ -48,25 +55,39 @@ struct CategoryListView: View {
                 } description: {
                     Text("Tap + to add your first category.")
                 }
-
+                
             }
         }
         .navigationDestination(isPresented: $isShowingAddEditCategoryView) {
             AddEditCategoryView()
         }
-        .toolbar {
-            ToolbarItem {
-                Button {
-                    isShowingAddEditCategoryView.toggle()
-                } label: {
-                    Label("New Category", systemImage: "plus")
+        
+        .confirmationDialog(
+            "Are you sure?",
+            isPresented: $isDeleteCategoryWarningShowing,
+            titleVisibility: .visible) {
+                Button("Delete", role: .destructive) {
+                    if let category = categoryToBeDeleted {
+                        modelContext.delete(category)
+                    }
+                }
+            } message: {
+                Text("\(effectedExpenses) to be unassigned from this Category")
+            }
+        
+            .toolbar {
+                ToolbarItem {
+                    Button {
+                        isShowingAddEditCategoryView.toggle()
+                    } label: {
+                        Label("New Category", systemImage: "plus")
+                    }
+                }
+                
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
                 }
             }
-            
-            ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel") { dismiss() }
-            }
-        }
     }
 }
 
