@@ -58,3 +58,21 @@ struct CategoryListView: View {
 #Preview {
     CategoryListView()
 }
+
+#Preview("With Categories") {
+    let container: ModelContainer
+    do {
+        container = try ModelContainer(
+            for: Category.self, Expense.self,
+            configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+    } catch {
+        fatalError("Failed to get Categories: \(error)")
+    }
+    
+    let categories = Category.defaults()
+    categories.forEach { container.mainContext.insert($0) }
+    
+    return CategoryListView()
+        .modelContainer(container)
+}
