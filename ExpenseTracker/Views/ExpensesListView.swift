@@ -11,10 +11,15 @@ import SwiftData
 struct ExpenseRow: View {
     var expense: Expense
     
+    // Scales a property wrapper that scales numeric values based on the accessibility settings of the users phone.
+    @ScaledMetric var imageWidth = 25
+    
     var body: some View {
         HStack {
             Image(systemName: expense.category?.symbol ?? Category.uncategorisedCategory.symbol)
+                .frame(width: imageWidth)
                 .foregroundStyle(expense.category?.displayColour ?? Color.secondary)
+            
             Text(expense.note)
             Spacer()
             Text(expense.amount, format: .currency(code: "GBP"))
