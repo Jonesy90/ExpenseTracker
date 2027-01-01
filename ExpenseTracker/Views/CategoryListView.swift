@@ -8,6 +8,20 @@
 import SwiftUI
 import SwiftData
 
+struct CategoryRowView: View {
+    var category: Category
+    @ScaledMetric var symbolSize = 25
+    
+    var body: some View {
+        HStack {
+            Image(systemName: category.symbol)
+                .frame(width: symbolSize)
+                .foregroundStyle(category.displayColour)
+            Text(category.name)
+        }
+    }
+}
+
 struct CategoryListView: View {
     @Environment(\.modelContext) var modelContext
     @Environment(\.dismiss) var dismiss
@@ -18,11 +32,7 @@ struct CategoryListView: View {
     var body: some View {
         List {
             ForEach(categories) { category in
-                HStack {
-                    Image(systemName: category.symbol)
-                        .foregroundStyle(category.displayColour)
-                    Text(category.name)
-                }
+                CategoryRowView(category: category)
             }
             .onDelete { indexSet in
                 for index in indexSet {
