@@ -18,6 +18,9 @@ enum ExpenseTotals {
         }
     }
     
+    /// Calculates the total amount for an array of Expense.
+    /// - Parameter expenses: An array of Expense.
+    /// - Returns: A decimal total amount from the [Expense].
     static func total(of expenses: [Expense]) -> Decimal {
         expenses.reduce(0) { $0 + $1.amount }
     }
