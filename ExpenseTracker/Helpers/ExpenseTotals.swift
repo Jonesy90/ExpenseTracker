@@ -17,4 +17,8 @@ enum ExpenseTotals {
             expense.date >= interval.start && expense.date < interval.end
         }
     }
+    
+    static func total(of expenses: [Expense]) -> Decimal {
+        expenses.reduce(0) { $0 + $1.amount }
+    }
 }
