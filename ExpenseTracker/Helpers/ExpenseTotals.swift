@@ -31,19 +31,13 @@ enum ExpenseTotals {
     /// - Parameter expenses: An array of Expense
     /// - Returns: Returns an array of CategorySummary.
     static func categoryTotals(of expenses: [Expense]) -> [CategorySummary] {
-        var summaryItems: [CategorySummary] = []
-        
-        let categoryGroups = Dictionary(grouping: expenses) { $0.category }
-        for group in categoryGroups {
-            let item = CategorySummary(
-                category: group.key,
-                total: total(of: group.value)
-            )
-            
-            summaryItems.append(item)
-        }
-        
-        return summaryItems.sorted { $0.total > $1.total }
+        let groups = Dictionary(grouping: expenses) { $0.category }
+        return groups
+            .map { group in
+                CategorySummary(category: group.key, total: total(of: group.value))
+            }
+            .sorted { $0.total > $1.total}
+
     }
     
     struct CategorySummary: Identifiable {
